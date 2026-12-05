@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>打球繳費紀錄</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 版面：單欄手機版；上方分頁（打球／繳費／統計） */
+:root{--bg:#eef3f1;--card:#fff;--fg:#14261f;--mute:#5b6e66;--line:#d3dfda;--acc:#0b7a58;--on:#fff;--bad:#b3362b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1714;--card:#18231f;--fg:#e6f0ec;--mute:#93a79f;--line:#2b3a34;--acc:#4fd0a2;--on:#062117;--bad:#ff8a7d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1714;--card:#18231f;--fg:#e6f0ec;--mute:#93a79f;--line:#2b3a34;--acc:#4fd0a2;--on:#062117;--bad:#ff8a7d;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+main{max-width:480px;margin:auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:24px 0 8px}
+p{margin:4px 0}.mute{color:var(--mute);font-size:14px}
+button,input,select{font:inherit;font-size:16px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 12px;box-sizing:border-box;min-width:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input{width:100%}label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+[aria-pressed="true"],.main{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.main{width:100%;margin-top:12px}button:disabled{opacity:.5}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row>div{min-width:0;overflow-wrap:anywhere}
+.del{color:var(--bad);font-size:14px;flex:none}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left;overflow-wrap:anywhere}
+#msg{color:var(--bad);font-size:14px}
+:root{--icons:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%27180%27%20fill%3D%27none%27%20stroke%3D%27%230b7a58%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.13%27%3E%3Cg%20transform%3D%27translate%2848%2050%29%20rotate%28-38%29%27%3E%3Cellipse%20rx%3D%2719%27%20ry%3D%2725%27/%3E%3Cpath%20d%3D%27M-11-20V20M0-25V25M11-20V20M-17-11H17M-19%200H19M-17%2011H17M-8%2024L0%2037L8%2024M0%2037V62M-4%2062H4V80H-4Z%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28133%20125%29%20rotate%2835%29%27%3E%3Cpath%20d%3D%27M-8%2012L-21-22Q-14-31-7-23Q0-33%207-23Q14-31%2021-22L8%2012M-3%2012L-7-23M3%2012L7-23M-14-6H14M-9%2012H9C9%2028-9%2028-9%2012Z%27/%3E%3C/g%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--icons:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%27180%27%20fill%3D%27none%27%20stroke%3D%27%234fd0a2%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.13%27%3E%3Cg%20transform%3D%27translate%2848%2050%29%20rotate%28-38%29%27%3E%3Cellipse%20rx%3D%2719%27%20ry%3D%2725%27/%3E%3Cpath%20d%3D%27M-11-20V20M0-25V25M11-20V20M-17-11H17M-19%200H19M-17%2011H17M-8%2024L0%2037L8%2024M0%2037V62M-4%2062H4V80H-4Z%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28133%20125%29%20rotate%2835%29%27%3E%3Cpath%20d%3D%27M-8%2012L-21-22Q-14-31-7-23Q0-33%207-23Q14-31%2021-22L8%2012M-3%2012L-7-23M3%2012L7-23M-14-6H14M-9%2012H9C9%2028-9%2028-9%2012Z%27/%3E%3C/g%3E%3C/svg%3E")}}
+:root[data-theme="dark"]{--icons:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%27180%27%20fill%3D%27none%27%20stroke%3D%27%234fd0a2%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.13%27%3E%3Cg%20transform%3D%27translate%2848%2050%29%20rotate%28-38%29%27%3E%3Cellipse%20rx%3D%2719%27%20ry%3D%2725%27/%3E%3Cpath%20d%3D%27M-11-20V20M0-25V25M11-20V20M-17-11H17M-19%200H19M-17%2011H17M-8%2024L0%2037L8%2024M0%2037V62M-4%2062H4V80H-4Z%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28133%20125%29%20rotate%2835%29%27%3E%3Cpath%20d%3D%27M-8%2012L-21-22Q-14-31-7-23Q0-33%207-23Q14-31%2021-22L8%2012M-3%2012L-7-23M3%2012L7-23M-14-6H14M-9%2012H9C9%2028-9%2028-9%2012Z%27/%3E%3C/g%3E%3C/svg%3E")}
+body{background-image:var(--icons)}
+button,input{cursor:pointer;transition:box-shadow .15s,border-color .15s}
+button:active:not(:disabled),input:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 35%,transparent)}
+@media (hover:hover){button:hover:not(:disabled),input:hover{border-color:var(--acc);box-shadow:0 0 12px 2px color-mix(in srgb,var(--acc) 55%,transparent)}
+tbody tr:hover,.row:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}}
+button:disabled{cursor:default}
+</style>
+<main>
+<h1>打球繳費紀錄</h1>
+<p class="mute" id="state">讀取中…</p>
+<p id="msg" role="status"></p>
+<nav><button data-t="play" aria-pressed="true">打球</button><button data-t="pay" aria-pressed="false">繳費</button><button data-t="sum" aria-pressed="false">統計</button></nav>
+
+<section id="play">
+<div class="box"><label for="d1">打球日期</label><input type="date" id="d1">
+<label>誰有來（點選姓名）</label><div class="who" id="who"></div>
+<button class="main" id="save1" disabled>儲存這天</button></div>
+<h2>打球日期紀錄</h2><div id="list1"></div></section>
+
+<section id="pay" hidden>
+<div class="box"><label for="term">期別</label><input id="term" placeholder="例如：第1期、12月">
+<label>繳費人（人數不限，合計 2,200 元）</label><div class="who" id="payers"></div>
+<label for="d2">繳費日期</label><input type="date" id="d2">
+<button class="main" id="save2" disabled>儲存繳費</button></div>
+<h2>每期繳費紀錄</h2><div id="list2"></div></section>
+
+<section id="sum" hidden>
+<h2>次數統計</h2><table><thead><tr><th>姓名</th><th>打球次數</th></tr></thead><tbody id="tb"></tbody></table>
+<h2>繳費紀錄</h2><table><thead><tr><th>繳費日期</th><th>繳費人</th></tr></thead><tbody id="paytb"></tbody></table>
+<button class="main" id="shot">產生統計圖片</button><div id="pic"></div>
+<h2>匯出到 Google 試算表</h2>
+<button class="main" id="copy" disabled>複製表格（到試算表貼上）</button>
+<button class="main" id="csv" disabled hidden>下載 CSV 檔</button>
+<div id="out"></div>
+<h2>每個人的打球日期</h2><div id="dates"></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), IDS=['p1','p2','p3','p4'];
+const names={p1:'永揚',p2:'宜蓁',p3:'晟瑞',p4:'Cölbie'};
+let plays=[], pays=[], picked=new Set(), paying=new Set(), db=null, ready=false;
+const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('d1').value=$('d2').value=today;
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function row(title,sub,path){const r=el('div',null,'row'),t=el('div'),b=el('button','刪除','del');t.append(el('p',title),el('p',sub,'mute'));
+ b.onclick=()=>{if(b.dataset.sure)remove(path);else{b.dataset.sure=1;b.textContent='確定刪除？'}};r.append(t,b);return r}
+function drawWho(){$('who').replaceChildren(...IDS.map(i=>{const b=el('button',names[i]);b.setAttribute('aria-pressed',picked.has(i));b.onclick=()=>{picked.has(i)?picked.delete(i):picked.add(i);drawWho()};return b}))}
+const payersOf=s=>s.payers||[s.payer];
+const FEE=2200, money=n=>n.toLocaleString('en-US')+' 元';
+function drawPayers(){$('payers').replaceChildren(...IDS.map(i=>{const b=el('button',names[i]);b.setAttribute('aria-pressed',paying.has(i));b.onclick=()=>{paying.has(i)?paying.delete(i):paying.add(i);$('msg').textContent='';drawPayers()};return b}))}
+function draw(){
+ drawWho();
+ drawPayers();
+ plays.sort((a,b)=>b.date.localeCompare(a.date));pays.sort((a,b)=>b.date.localeCompare(a.date));
+ $('list1').replaceChildren(...(plays.length?plays.map(s=>row(s.date,s.players.map(i=>names[i]).join('、'),'plays/'+s.id)):[el('p','還沒有紀錄，選日期和出席的人後儲存。','mute')]));
+ $('list2').replaceChildren(...(pays.length?pays.map(s=>row(s.term+'：'+payersOf(s).map(i=>names[i]).join('、'),'繳費日 '+s.date+'，共 '+money(FEE)+(payersOf(s).length>1?(FEE%payersOf(s).length?'，每人約 ':'，每人 ')+money(Math.round(FEE/payersOf(s).length)):''),'pays/'+s.id)):[el('p','還沒有繳費紀錄。','mute')]));
+ $('tb').replaceChildren(...IDS.map(i=>{const tr=el('tr');tr.append(el('td',names[i]),el('td',plays.filter(s=>s.players.includes(i)).length));return tr}));
+ $('paytb').replaceChildren(...(pays.length?pays.map(s=>{const tr=el('tr');tr.append(el('td',s.date),el('td',payersOf(s).map(i=>names[i]).join('、')));return tr}):[(()=>{const tr=el('tr'),td=el('td','還沒有繳費紀錄。','mute');td.colSpan=2;tr.append(td);return tr})()]));
+ $('dates').replaceChildren(...IDS.map(i=>{const r=el('div',null,'row'),t=el('div');t.append(el('p',names[i]),el('p',plays.filter(s=>s.players.includes(i)).map(s=>s.date).join('、')||'尚無','mute'));r.append(t);return r}));
+}
+$('shot').onclick=()=>{
+ const c=document.createElement('canvas'),x=c.getContext('2d');
+ const font=(size,w)=>x.font=(w||400)+' '+size+'px -apple-system,"PingFang TC","Noto Sans TC",sans-serif';
+ const people=IDS.map(i=>{const d=plays.filter(s=>s.players.includes(i)).map(s=>s.date).sort();
+  return {name:names[i],dates:d}});
+ const lines=p=>Math.max(1,Math.ceil(p.dates.length/4));
+ c.width=750;c.height=150+people.reduce((t,p)=>t+90+lines(p)*40,0)+160+Math.max(1,pays.length)*48;
+ x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+ x.fillStyle='#14261f';font(40,700);x.fillText('打球繳費統計',30,70);font(26);x.fillText('截至 '+today,30,120);
+ let y=150;
+ people.forEach(p=>{x.fillStyle='#d3dfda';x.fillRect(30,y,690,2);
+  x.fillStyle='#14261f';font(32,700);x.fillText(p.name,30,y+48,260);
+  font(28);x.textAlign='right';x.fillText('打球 '+p.dates.length+' 次',720,y+48);x.textAlign='left';
+  x.fillStyle='#5b6e66';font(24);
+  if(!p.dates.length)x.fillText('尚無打球日期',30,y+94);
+  p.dates.forEach((d,k)=>x.fillText(d,30+(k%4)*175,y+94+Math.floor(k/4)*40));
+  y+=90+lines(p)*40});
+ x.fillStyle='#d3dfda';x.fillRect(30,y,690,2);
+ x.fillStyle='#14261f';font(32,700);x.fillText('繳費紀錄',30,y+54);
+ font(24,700);x.fillText('繳費日期',30,y+104);x.fillText('繳費人',260,y+104);
+ font(28);
+ if(!pays.length)x.fillText('還沒有繳費紀錄',30,y+152);
+ pays.map(s=>s).sort((a,b)=>a.date.localeCompare(b.date)).forEach((s,k)=>{const v=y+152+k*48;x.fillText(s.date,30,v);x.fillText(payersOf(s).map(i=>names[i]).join('、'),260,v,460)});
+ const img=el('img');img.src=c.toDataURL('image/png');img.alt='打球繳費統計圖片';
+ $('pic').replaceChildren(el('p','長按圖片，即可儲存或分享到 LINE。','mute'),img);
+};
+function table(){
+ const safe=v=>typeof v==='string'&&/^[=+\-@\t\r]/.test(v)?"'"+v:v;
+ return [['統計（截至 '+today+'）'],['姓名','打球次數','繳費次數'],
+ ...IDS.map(i=>[names[i],plays.filter(s=>s.players.includes(i)).length,pays.filter(s=>payersOf(s).includes(i)).length]),
+ [],['打球紀錄'],['日期',...IDS.map(i=>names[i])],...plays.map(s=>[s.date,...IDS.map(i=>s.players.includes(i)?1:0)]),
+ [],['繳費紀錄'],['期別','繳費日期','繳費人','總金額'],...pays.map(s=>[s.term,s.date,payersOf(s).map(i=>names[i]).join('、'),FEE])].map(r=>r.map(safe));
+}
+$('copy').onclick=async()=>{const text=table().map(r=>r.map(v=>String(v).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n');
+ try{await navigator.clipboard.writeText(text);$('out').replaceChildren(el('p','已複製。打開 Google 試算表，點 A1 儲存格後貼上。','mute'))}
+ catch(e){const a=el('textarea');a.value=text;a.readOnly=true;a.rows=8;a.style.width='100%';$('out').replaceChildren(el('p','無法自動複製，請全選下方文字後複製。','mute'),a);a.select()}};
+let dl=null;
+(async()=>{dl=window.claude?await claude.use('downloads'):null;if(dl)$('csv').hidden=false})();
+$('csv').onclick=async()=>{const data='﻿'+table().map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ try{await dl.save({filename:'打球繳費紀錄 '+today+'.csv',data})}catch(e){$('out').replaceChildren(el('p','沒有完成下載。可以再按一次，或改用「複製表格」。','mute'))}};
+const local=()=>{try{localStorage.setItem('ball',JSON.stringify({plays,pays}))}catch(e){$('msg').textContent='這個瀏覽器無法儲存資料。'}};
+async function write(path,data){
+ $('msg').textContent='';
+ const [c,id]=path.split('/');
+ try{
+  if(db){data?await db.doc(path).set(data):await db.doc(path).delete()}
+  else{const a=(c==='plays'?plays:pays).filter(s=>s.id!==id);if(data)a.push({...data,id});c==='plays'?plays=a:pays=a;local();draw()}
+  return true;
+ }catch(e){$('msg').textContent='儲存失敗，請檢查網路後再試一次。';return false}
+}
+const remove=p=>write(p,null);
+$('save1').onclick=async()=>{const d=$('d1').value;if(!d||!picked.size){$('msg').textContent='請選日期，並至少點選一位出席的人。';return}
+ if(await write('plays/'+d,{date:d,players:IDS.filter(i=>picked.has(i))})){picked.clear();drawWho();$('msg').textContent='已儲存 '+d}};
+$('save2').onclick=async()=>{const t=$('term').value.trim(),d=$('d2').value;if(!t||!d||!paying.size){$('msg').textContent='請填期別和繳費日期，並至少點選一位繳費人。';return}
+ if(await write('pays/'+Date.now(),{term:t,payers:IDS.filter(i=>paying.has(i)),date:d})){$('term').value='';paying.clear();drawPayers();$('msg').textContent='已儲存 '+t}};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{$('msg').textContent='';document.querySelectorAll('nav button').forEach(x=>{x.setAttribute('aria-pressed',x===b);$(x.dataset.t).hidden=x!==b})});
+function enable(text){ready=true;$('state').textContent=text;['save1','save2','copy','csv'].forEach(i=>$(i).disabled=false)}
+(async()=>{
+ draw();
+ db=window.claude?await claude.use('db'):null;
+ if(!db){try{const s=JSON.parse(localStorage.getItem('ball'));if(s){({plays,pays}=s)}}catch(e){}draw();enable('資料只存在這支手機的瀏覽器，別人看不到');return}
+ const got=new Set(), fail=()=>$('msg').textContent='讀取資料失敗，請重新開啟網頁。';
+ const mark=k=>{got.add(k);draw();if(got.size===2&&!ready)enable('資料會自動儲存')};
+ db.collection('plays').onSnapshot(q=>{plays=q.docs.map(d=>({...d.data(),id:d.id}));mark(1)},fail);
+ db.collection('pays').onSnapshot(q=>{pays=q.docs.map(d=>({...d.data(),id:d.id}));mark(2)},fail);
+})();
+</script>
+</body></html>
